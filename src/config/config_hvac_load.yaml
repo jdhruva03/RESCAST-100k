@@ -1,0 +1,36 @@
+preproc:
+  transform_target: False
+  do_transform_standardize: False
+
+features:
+  weather:
+    - "Weather: Drybulb Temperature"
+    - "Weather: Wetbulb Temperature"
+    - "Weather: Relative Humidity"
+    - "Weather: Wind Speed"
+    - "Weather: Diffuse Solar Radiation"
+    - "Weather: Direct Solar Radiation"
+  # Computed target made inside the dataset: Heating + Cooling end uses (with single-missing treated as zeros)
+  target: "HVAC Load: Total"
+  hvac_setpoint:
+    - "Temperature: Heating Setpoint"
+    - "Temperature: Cooling Setpoint"
+
+target_binning:
+  min: 0.0
+  max: 10.0
+  delta: 0.05
+  unit: "kWh"
+
+physics_roles:
+  target_is_indoor_temp: false
+  outdoor_temp_col: "Weather: Drybulb Temperature"
+  solar_col: "Weather: Direct Solar Radiation"
+  heating_setpoint_col: "Temperature: Heating Setpoint"
+  cooling_setpoint_col: "Temperature: Cooling Setpoint"
+
+dataloader:
+  num_workers: 2
+  prefetch_factor: 2
+  pin_memory: true
+  persistent_workers: true

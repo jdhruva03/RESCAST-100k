@@ -1,0 +1,226 @@
+# =========================================
+# BASELINE LSTM Model [E-Energy 2025 Comparison]
+# =========================================
+baseline_lstm:
+  d_model: 125
+  nhead: 8
+  enc_layers: 3
+  dec_layers: 3
+  dim_feedforward: 125
+  dropout: 0.1
+  context_len: 384
+  pred_len: 96
+  patch_len: 12  # (L/p = 384/12 = 32 tokens).
+  batch_size: 128
+  model_name: baseline_lstm
+  loss_name: quantile
+
+
+# =========================================
+# LSTM Models
+# =========================================
+robust_lstm:
+  d_model: 128
+  nhead: 8
+  enc_layers: 1
+  dec_layers: 1
+  dim_feedforward: 256
+  dropout: 0.1
+  context_len: 384
+  pred_len: 96
+  batch_size: 256
+  model_name: robust_lstm
+  loss_name: quantile
+  do_mask_training: true
+
+robust_lstm_unmasked:
+  d_model: 256
+  nhead: 8
+  enc_layers: 3
+  dec_layers: 3
+  dim_feedforward: 512
+  dropout: 0.1
+  context_len: 384
+  pred_len: 96
+  batch_size: 128
+  model_name: robust_lstm_unmasked
+  loss_name: quantile
+  do_mask_training: false
+
+
+# ========================================
+# Robust Concat Transformer Model
+# ========================================
+robust_concat_transformer:
+  d_model: 128
+  nhead: 8
+  enc_layers: 1
+  dec_layers: 1
+  dim_feedforward: 256
+  dropout: 0.1
+  context_len: 384
+  pred_len: 96
+  batch_size: 256
+  model_name: robust_concat_transformer
+  loss_name: quantile
+  do_mask_training: true
+  use_static_house_token: true
+
+robust_concat_transformer_no_house:
+  d_model: 128
+  nhead: 8
+  enc_layers: 2
+  dec_layers: 2
+  dim_feedforward: 256
+  dropout: 0.1
+  context_len: 384
+  pred_len: 96
+  batch_size: 128
+  model_name: robust_concat_transformer_no_house
+  loss_name: quantile
+  do_mask_training: true
+  use_static_house_token: false
+
+robust_concat_transformer_unmasked:
+  d_model: 128
+  nhead: 8
+  enc_layers: 1
+  dec_layers: 1
+  dim_feedforward: 256
+  dropout: 0.1
+  context_len: 384
+  pred_len: 96
+  batch_size: 128
+  model_name: robust_concat_transformer_unmasked
+  loss_name: quantile
+  do_mask_training: false
+  use_static_house_token: true
+
+
+
+# =========================================
+# -----------------------------------------
+# Time-Series-Library Backbone Models
+# -----------------------------------------
+# =========================================
+
+
+# =========================================
+# TimXer
+# =========================================
+TimeXer:
+  d_model: 128
+  nhead: 8
+  enc_layers: 1
+  dec_layers: 1
+  dim_feedforward: 256
+  dropout: 0.1
+  context_len: 384
+  pred_len: 96
+  patch_len: 12
+  batch_size: 128
+  model_name: TimeXer
+  loss_name: quantile
+
+robust_timexer:
+  d_model: 128
+  nhead: 8
+  enc_layers: 1
+  dec_layers: 1
+  dim_feedforward: 512
+  dropout: 0.1
+  context_len: 384
+  pred_len: 96
+  patch_len: 4
+  batch_size: 128
+  model_name: robust_timexer
+  loss_name: quantile
+  quantile_latent_dim: 32
+  nan_fill_value: 999
+  do_mask_training: true
+
+robust_timexer_unmasked:
+  d_model: 256
+  nhead: 8
+  enc_layers: 4
+  dec_layers: 4
+  dim_feedforward: 512
+  dropout: 0.1
+  context_len: 384
+  pred_len: 96
+  patch_len: 4
+  batch_size: 128
+  model_name: robust_timexer_unmasked
+  loss_name: quantile
+  quantile_latent_dim: 32
+  nan_fill_value: -1.0
+  do_mask_training: false
+
+
+# =========================================
+# TSMixer
+# =========================================
+TSMixer:
+  d_model: 128
+  nhead: 8
+  enc_layers: 1
+  dec_layers: 1  # Note: TSMixer is an encoder-only model, but we set dec_layers for consistency in config structure.
+  dim_feedforward: 256
+  dropout: 0.1
+  context_len: 384
+  pred_len: 96
+  patch_len: 12
+  batch_size: 128
+  model_name: TSMixer
+  loss_name: quantile
+
+robust_tsmixer:
+  d_model: 128
+  nhead: 8
+  enc_layers: 1
+  dec_layers: 1  # Note: TSMixer is an encoder-only model, but we set dec_layers for consistency in config structure.
+  dim_feedforward: 256
+  dropout: 0.1
+  context_len: 384
+  pred_len: 96
+  patch_len: 12
+  batch_size: 128
+  model_name: robust_tsmixer
+  loss_name: quantile
+  nan_fill_value: -1.0
+  do_mask_training: true
+
+robust_tsmixer_unmasked:
+  d_model: 128
+  nhead: 8
+  enc_layers: 1
+  dec_layers: 1  # Note: TSMixer is an encoder-only model, but we set dec_layers for consistency in config structure.
+  dim_feedforward: 256
+  dropout: 0.1
+  context_len: 384
+  pred_len: 96
+  patch_len: 12
+  batch_size: 128
+  model_name: robust_tsmixer_unmasked
+  loss_name: quantile
+  nan_fill_value: -1.0
+  do_mask_training: false
+
+
+# =========================================
+# PatchTST
+# =========================================
+PatchTST:
+  d_model: 128
+  nhead: 8
+  enc_layers: 1
+  dec_layers: 1
+  dim_feedforward: 256
+  dropout: 0.1
+  context_len: 384
+  pred_len: 96
+  patch_len: 12
+  batch_size: 128
+  model_name: PatchTST
+  loss_name: quantile
+

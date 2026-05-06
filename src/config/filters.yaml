@@ -1,0 +1,324 @@
+defaults:
+  case_sensitive: false
+  dropna: true
+  csv_path: ../datasets/RESCAST-100k-sharded/results-Baseline-100k.csv # Relative to src directory
+
+filters:
+
+  # Syntax:
+  # <filter_name>:
+  #   description: "Description of the filter"
+  #   filters:
+  #     <column_name>: [<value1>, <value2>, ...]
+  #     <column_name2>: [<value3>, <value4>, ...]
+  #     ...
+
+  tx_south:
+    description: "TX homes in the South region"
+    filters:
+      build_existing_model.state: ["TX"]
+      build_existing_model.census_region: ["South"]
+
+  ky_tn_any:
+    description: "KY or TN homes"
+    filters:
+      build_existing_model.state: ["KY", "TN"]
+
+  ky_any:
+    description: "KY homes"
+    filters:
+      build_existing_model.state: ["KY"]
+
+  tn_any:
+    description: "TN homes"
+    filters:
+      build_existing_model.state: ["TN"]
+
+  oh_any:
+    description: "OH homes"
+    filters:
+      build_existing_model.state: ["OH"]
+  
+  in_any:
+    description: "IN homes"
+    filters:
+      build_existing_model.state: ["IN"]
+  
+  il_any:
+    description: "IL homes"
+    filters:
+      build_existing_model.state: ["IL"]
+  
+  wv_any:
+    description: "WV homes"
+    filters:
+      build_existing_model.state: ["WV"]
+  
+
+  tn_oh_in_il_wv:
+    description: "TN, OH, IN, IL, or WV homes"
+    filters:
+      build_existing_model.state: ["TN", "OH", "IN", "IL", "WV"]
+
+  ca_any:
+    description: "CA homes"
+    filters:
+      build_existing_model.state: ["CA"]
+  
+  tx_any:
+    description: "TX homes"
+    filters:
+      build_existing_model.state: ["TX"]
+  
+  fl_any:
+    description: "FL homes"
+    filters:
+      build_existing_model.state: ["FL"]
+  
+  ny_any:
+    description: "NY homes"
+    filters:
+      build_existing_model.state: ["NY"]
+
+    
+  states_from_all_climate_zones:
+    description: "Two representative states for each US climate zone (1-8)"
+    filters:
+      build_existing_model.state: [
+        "HI", "PR",        # Zone 1 (very hot tropical)
+        "FL", "AZ",        # Zone 2 (hot-humid & hot-dry)
+        "TX", "GA",        # Zone 3 (warm)
+        "KY", "NC",        # Zone 4 (mixed-humid)
+        "IL", "CO",        # Zone 5 (cool)
+        "MN", "ME",        # Zone 6 (cold)
+        "AK", "ND"         # Zone 7–8 (very cold / subarctic)
+      ]
+  
+  states_from_all_climate_zones_v2:
+    description: "Alternative representative US states for each climate zone (1-8), disjoint from the primary set."
+    filters:
+      build_existing_model.state: [
+        "LA", "MS",         # Zone 2/1 Proxy (Deep South / Subtropical)
+        "NM", "NV",         # Zone 2/3 (Hot-Dry / Southwest)
+        "AL", "SC",         # Zone 3 (Warm-Humid)
+        "VA", "TN",         # Zone 4 (Mixed-Humid)
+        "MA", "NY",         # Zone 5 (Cool / Temperate)
+        "VT", "WI",         # Zone 6 (Cold)
+        "MT", "WY"          # Zone 7-8 (Very Cold / Mountain)
+      ]
+
+  all_50_states:
+    description: "All 50 US states (comprehensive coverage)"
+    filters:
+      build_existing_model.state: [
+        "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA",
+        "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD",
+        "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ",
+        "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC",
+        "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY"
+      ]
+
+
+  ################################################################################
+  # DOMAIN: build_existing_model.state
+  # Story / motivation:
+  #   State groupings are a simple but powerful "domain" knob that often correlates
+  #   with (a) climate regimes, (b) housing stock & codes, (c) occupant behavior,
+  #   and (d) utility/market context. The filters below are chosen to enable:
+  #     - spatial proximity transfer (neighbors / contiguous regions),
+  #     - climate-gradient stress tests (hot vs cold leaning),
+  #     - data-rich-to-data-poor style deployments (you can map these to that logic).
+  ################################################################################
+
+  # Northeast corridor / Mid-Atlantic cluster (mixed heating + cooling, dense metros)
+  state_northeast_core:
+    description: "Northeast/Mid-Atlantic states (dense corridor; mixed HVAC regimes)"
+    filters:
+      build_existing_model.state: ["MA", "CT", "RI", "NY", "NJ", "PA", "MD", "DE", "DC", "VA"]
+
+  # Great Lakes / Upper Midwest (heating-dominant, strong winter signal)
+  state_great_lakes_midwest:
+    description: "Great Lakes + Upper Midwest (cold winters; heating-dominant dynamics)"
+    filters:
+      build_existing_model.state: ["MI", "WI", "IL", "IN", "OH", "MN", "IA"]
+
+  # Southeast (cooling-dominant; humidity and long cooling season)
+  state_southeast_humid:
+    description: "Southeast humid states (cooling-heavy; latent loads & long summers)"
+    filters:
+      build_existing_model.state: ["FL", "GA", "SC", "NC", "AL", "MS", "TN"]
+
+  # South-Central / Gulf-adjacent (hot summers; often larger cooling loads)
+  state_south_central:
+    description: "South-Central states (hot summers; strong cooling peaks)"
+    filters:
+      build_existing_model.state: ["TX", "OK", "AR", "LA", "NM"]
+
+  # Mountain / Intermountain West (high diurnal swing; often drier climates)
+  state_mountain_west:
+    description: "Mountain / Intermountain West (dry air; large diurnal temperature swings)"
+    filters:
+      build_existing_model.state: ["CO", "UT", "ID", "MT", "WY", "NV", "AZ"]
+
+
+  ################################################################################
+  # DOMAIN: build_existing_model.ashrae_iecc_climate_zone_2004
+  # Story / motivation:
+  #   Climate zones are a physics-first domain definition that directly influences
+  #   HVAC operation regimes, seasonal patterns, and building thermal response.
+  #   The filters below create increasingly different climate regimes, from very hot
+  #   to very cold. Use them for zero-shot tests across climate, or for transfer
+  #   learning where you pretrain on common zones then adapt to rarer ones.
+  #
+  # Notes:
+  #   Values are written in common IECC/ASHRAE shorthand used in many datasets
+  #   (e.g., "2A", "3B", "5A"). If your dataset encodes them differently, adjust
+  #   the strings to match your exact column values.
+  ################################################################################
+
+  # Very hot-humid (strong latent loads, long cooling season)
+  cz_hot_humid:
+    description: "Hot-humid climates (e.g., 1A/2A): cooling-dominant + humidity effects"
+    filters:
+      build_existing_model.ashrae_iecc_climate_zone_2004: ["1A", "2A"]
+
+  # Hot-dry / mixed-dry (sensible-dominant, large diurnal swing)
+  cz_hot_or_mixed_dry:
+    description: "Hot-dry / mixed-dry climates (e.g., 2B/3B/4B): sensible loads + diurnal swing"
+    filters:
+      build_existing_model.ashrae_iecc_climate_zone_2004: ["2B", "3B", "4B"]
+
+  # Marine (mild temperatures, narrow range; different HVAC cycling)
+  cz_marine:
+    description: "Marine climates (3C/4C): mild temps, unique cycling/shoulder seasons"
+    filters:
+      build_existing_model.ashrae_iecc_climate_zone_2004: ["3C", "4C"]
+
+  # Mixed-humid (balanced heating/cooling; common transition regime)
+  cz_mixed_humid:
+    description: "Mixed-humid climates (3A/4A): balanced heating/cooling, common transfer source"
+    filters:
+      build_existing_model.ashrae_iecc_climate_zone_2004: ["3A", "4A"]
+
+  # Cold / very cold (heating-dominant, large winter energy, different controls)
+  cz_cold_to_very_cold:
+    description: "Cold climates (5A/5B/6A/6B/7): heating-dominant regimes and winter dynamics"
+    filters:
+      build_existing_model.ashrae_iecc_climate_zone_2004: ["5A", "5B", "6A", "6B", "7A"]
+
+  ################################################################################
+  # DOMAIN: build_existing_model.geometry_wall_exterior_finish
+  #         build_existing_model.geometry_wall_type
+  # Story / motivation:
+  #   Wall type + exterior finish jointly approximate envelope construction, thermal
+  #   mass, insulation practices, and infiltration pathways. This domain helps test
+  #   whether the model learns transferable thermal dynamics vs memorizing a single
+  #   construction archetype.
+  ################################################################################
+
+  # Wood-framed + siding (common lightweight construction; faster thermal response)
+  wall_wood_siding:
+    description: "Wood-framed walls with siding (lightweight envelope; fast response)"
+    filters:
+      build_existing_model.geometry_wall_type: ["Wood Frame"]
+      build_existing_model.geometry_wall_exterior_finish: ["Vinyl, Light", "Wood, Medium/Dark", "Fiber-Cement, Light"]
+
+  # Brick veneer over wood frame (moderate mass + common in many regions)
+  wall_brick_veneer:
+    description: "Wood frame with brick veneer (moderate thermal mass; common archetype)"
+    filters:
+      build_existing_model.geometry_wall_type: ["Wood Frame"]
+      build_existing_model.geometry_wall_exterior_finish: ["Brick, Medium/Dark", "Brick, Light"]
+
+  # Masonry / concrete block (high mass; different lag/attenuation)
+  wall_masonry_block:
+    description: "Masonry / concrete block walls (high thermal mass; higher lag)"
+    filters:
+      build_existing_model.geometry_wall_type: ["Concrete"]
+      build_existing_model.geometry_wall_exterior_finish: ["Stucco, Light", "Stucco, Medium/Dark"]
+
+  # Stucco (often over masonry or wood frame)
+  wall_stucco:
+    description: "Stucco exteriors (common in specific regions; envelope archetype shift)"
+    filters:
+      build_existing_model.geometry_wall_type: ["Wood Frame"]
+      build_existing_model.geometry_wall_exterior_finish: ["Stucco, Light", "Stucco, Medium/Dark"]
+
+  # Structural brick (true masonry; high mass throughout)
+  wall_structural_brick:
+    description: "Structural brick walls (full masonry; high thermal mass and strong lag)"
+    filters:
+      build_existing_model.geometry_wall_type: ["Brick"]
+      build_existing_model.geometry_wall_exterior_finish: ["None", "Stucco, Light", "Vinyl, Light"]
+
+  ################################################################################
+  # DOMAIN: build_existing_model.hvac_heating_type_and_fuel
+  # Story / motivation:
+  #   Heating type+fuel is a mechanism-level domain shift: control logic, efficiency,
+  #   operating modes, and weather sensitivity differ substantially between 
+  #   electric resistance, and heat pumps. These filters enable transfer 
+  #   across technology regimes and electrification transitions.
+  #
+  # Notes:
+  #   Values reflect the exact categorical strings found in results-Baseline.csv.
+  ################################################################################
+
+  # Electric furnace / forced air (Central electric resistance)
+  heat_electric_furnace:
+    description: "Electric furnace (forced air) homes"
+    filters:
+      build_existing_model.hvac_heating_type_and_fuel: ["Electricity Electric Furnace"]
+
+  # Electric heat pumps (Variable COP behavior; ASHP and MSHP)
+  heat_hp_electric:
+    description: "Air-source and mini-split heat pump (electric) homes"
+    filters:
+      build_existing_model.hvac_heating_type_and_fuel: ["Electricity ASHP", "Electricity MSHP"]
+
+  # Electric resistance (Zonal; baseboard/wall; high weather sensitivity)
+  heat_electric_resistance_zonal:
+    description: "Electric resistance heating (baseboard or wall furnace)"
+    filters:
+      build_existing_model.hvac_heating_type_and_fuel: ["Electricity Baseboard", "Electricity Electric Wall Furnace"]
+
+  # Electric Boiler (Hydronic distribution)
+  heat_electric_boiler:
+    description: "Electric boiler / hydronic heating"
+    filters:
+      build_existing_model.hvac_heating_type_and_fuel: ["Electricity Electric Boiler"]
+
+
+  ecobee:
+    description: "ECOBEE dataset (all homes)"
+    source_dataset: ecobee
+    csv_path: ../datasets/ECOBEE/ecobee_processed_metadata.csv
+    id_column: bldg_id
+    select_all_ids: true
+
+  heapo:
+    description: "HEAPO dataset (all homes)"
+    source_dataset: heapo
+    csv_path: ../datasets/HEAPO/heapo_processed_metadata.csv
+    id_column: bldg_id
+    select_all_ids: true
+
+  ideal:
+    description: "IDEAL dataset (all homes)"
+    source_dataset: ideal
+    csv_path: ../datasets/IDEAL/ideal_processed_metadata.csv
+    id_column: bldg_id
+    select_all_ids: true
+
+  nest:
+    description: "NEST dataset (all homes)"
+    source_dataset: nest
+    csv_path: ../datasets/NEST/nest_processed_metadata.csv
+    id_column: bldg_id
+    select_all_ids: true
+
+  refit:
+    description: "REFIT dataset (all homes)"
+    source_dataset: refit
+    csv_path: ../datasets/REFIT/refit_processed_metadata.csv
+    id_column: bldg_id
+    select_all_ids: true

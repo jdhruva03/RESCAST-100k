@@ -1,0 +1,56 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Caches
+__pycache__/
+src/cache/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+*.env
+*.venv
+
+# VSCode settings
+.vscode/
+
+# Data
+/data/
+src/data/
+
+# Lib
+lib/
+
+# Documents
+Documents/
+
+# Notebooks
+notebooks/
+
+
+# Generated results policy:
+# - Ignore all generated artifacts under src/results by default.
+# - Keep summary-style report outputs (.csv, .txt) trackable.
+src/results/
+# Generated figures
+src/figures/
+# Generated model
+src/models/
+
+
+# Models
+*.pt
+*.pth
+*.joblib
+
+# datasets
+datasets/
+
+# tigramite
+tigramite/
+
+# Time-series-library
+# Time-Series-Library/

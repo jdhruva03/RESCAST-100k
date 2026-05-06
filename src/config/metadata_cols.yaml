@@ -1,0 +1,57 @@
+id_cols:
+  - bldg_id
+
+categorical_cols:
+  - build_existing_model.ashrae_iecc_climate_zone_2004
+  - build_existing_model.ashrae_iecc_climate_zone_2004_2_a_split
+  - build_existing_model.building_america_climate_zone
+
+  # - build_existing_model.city
+  # - build_existing_model.county
+  # - build_existing_model.county_and_puma
+  # - build_existing_model.state
+
+  - build_existing_model.county_metro_status
+  - build_existing_model.doors
+  - build_existing_model.geometry_attic_type
+  - build_existing_model.geometry_building_level_mf
+  - build_existing_model.geometry_building_number_units_mf
+  - build_existing_model.geometry_building_number_units_sfa
+  - build_existing_model.geometry_building_type_acs
+  - build_existing_model.geometry_floor_area
+  - build_existing_model.geometry_floor_area_bin
+  - build_existing_model.geometry_foundation_type
+  - build_existing_model.geometry_garage
+  - build_existing_model.geometry_stories
+  - build_existing_model.geometry_story_bin
+  - build_existing_model.geometry_wall_exterior_finish
+  - build_existing_model.geometry_wall_type
+  - build_existing_model.heating_fuel
+  - build_existing_model.hvac_cooling_type
+  - build_existing_model.hvac_has_shared_system
+  - build_existing_model.hvac_heating_type
+  - build_existing_model.hvac_heating_type_and_fuel
+  - build_existing_model.insulation_ceiling
+  - build_existing_model.insulation_floor
+  - build_existing_model.insulation_foundation_wall
+  - build_existing_model.insulation_rim_joist
+  - build_existing_model.insulation_roof
+  - build_existing_model.insulation_slab
+  - build_existing_model.insulation_wall
+  - build_existing_model.interior_shading
+  - build_existing_model.neighbors
+  - build_existing_model.occupants
+  - build_existing_model.orientation
+  - build_existing_model.puma
+  - build_existing_model.puma_metro_status
+  - build_existing_model.vintage
+  - build_existing_model.vintage_acs
+  - build_existing_model.weather_file_city
+  - build_existing_model.window_areas
+  - build_existing_model.windows
+
+
+numeric_cols:
+  - build_existing_model.weather_file_latitude
+  - build_existing_model.weather_file_longitude
+  - build_existing_model.bedrooms

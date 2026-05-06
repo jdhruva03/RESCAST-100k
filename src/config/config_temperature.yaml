@@ -1,0 +1,28 @@
+preproc:
+  transform_target: False
+  do_transform_standardize: False
+
+features:
+  weather: ["Weather: Drybulb Temperature", "Weather: Wetbulb Temperature", "Weather: Relative Humidity", "Weather: Wind Speed", "Weather: Diffuse Solar Radiation", "Weather: Direct Solar Radiation"]
+  target: "Temperature: Conditioned Space"
+  hvac_setpoint: ["Temperature: Heating Setpoint", "Temperature: Cooling Setpoint"]
+
+target_binning:
+  min: 30.0
+  max: 110.0
+  delta: 0.25
+  unit: "F"
+
+physics_roles:
+  target_is_indoor_temp: true
+  outdoor_temp_col: "Weather: Drybulb Temperature"
+  solar_col: "Weather: Direct Solar Radiation"
+  heating_setpoint_col: "Temperature: Heating Setpoint"
+  cooling_setpoint_col: "Temperature: Cooling Setpoint"
+
+dataloader:
+  num_workers: 2
+  prefetch_factor: 2
+  pin_memory: true
+  persistent_workers: true
+  
