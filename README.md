@@ -399,4 +399,17 @@ Metrics logged to SQLite include MSE, RMSE, MAE, NRMSE, MASE, and CRPS when avai
 
 ## Citation
 
-If you use this repo or the processed datasets in a paper or report, cite the dataset release and any original data sources relevant to your experiment. Dataset-specific README files under `datasets/` include source citations for the processed external real datasets.
+If you use this repo or the processed datasets in a paper or report, please cite the dataset paper as below, and any original data sources relevant to your experiment. Dataset-specific README files under `datasets/` include source citations for the processed external real datasets.
+
+```
+@inproceedings{dhruva2026rescast,
+  title     = {{RESCAST-100K}: A Comprehensive Dataset for Cross-Domain
+               Residential Load and Indoor Temperature Forecasting},
+  author    = {Dhruva, Jainam and Raza, Yousaf and Siddique, A. B.
+               and Silvestri, Simone},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026},
+  note      = {Evaluations and Datasets Track},
+  url       = {https://neurips.cc/virtual/2026/poster/139420}
+}
+```
